@@ -360,20 +360,6 @@ local function IsAlive(player)
 	return not entry.Killed and not entry.Dead
 end
 
-local function isCharacterInLobby(character)
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return false
-	end
-	local pos = root.Position
-	local d1 = pos - LOBBY_CENTER
-	if d1:Dot(d1) <= LOBBY_RADIUS_SQ then
-		return true
-	end
-	local d2 = pos - LOBBY_CENTER2
-	return d2:Dot(d2) <= LOBBY_RADIUS2_SQ
-end
-
 -- Gun Drop ESP
 local function handleGunDrop(descendant)
 	if not (descendant:IsA("BasePart") and string.lower(descendant.Name) == "gundrop") then
@@ -429,7 +415,7 @@ local function tryGrabGun(descendant)
 		return
 	end
 
-	if isCharacterInLobby(character) then
+	if not IsAlive(LocalPlayer) then
 		return
 	end
 
@@ -586,7 +572,7 @@ local function setupRoleEsp(player)
 
 			scheduleRoleRefresh()
 
-			if not IsAlive(player) or isCharacterInLobby(character) then
+			if not IsAlive(player) then
 				setVisible(false)
 				return
 			end
