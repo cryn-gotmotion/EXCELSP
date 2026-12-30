@@ -252,6 +252,7 @@ b.Font = Enum.Font.ArialBold
 b.Text = "ENABLE ESP"
 b.TextColor3 = Color3.fromRGB(255, 255, 255)
 b.TextScaled = true
+b.TextSize = 25.00
 b.TextStrokeColor3 = Color3.fromRGB(153, 153, 153)
 b.TextStrokeTransparency = 0.750
 b.TextWrapped = true
