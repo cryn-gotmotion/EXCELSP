@@ -1,4 +1,16 @@
-﻿-- Gui to Lua
+--      ,----.          ,-.--,  _,.----.      ,----.              ,-,--.     _ __                  ,-.-. ,-----.--.      ,-----,--,  
+--   ,-.--` , \.--.-.  /=/, .'.' .' -   \  ,-.--` , \   _.-.    ,-.'-  _\ .-`.' ,`.         ,--.-./=/ ,//` ` - /==/      | '-  -\==\ 
+--  |==|-  _.-`\==\ -\/=/- / /==/  ,  ,-' |==|-  _.-` .-,.'|   /==/_ ,_.'/==/, -   \       /==/, ||=| -|`-'-. -|==|      \,--, '/==/ 
+--  |==|   `.-. \==\ `-' ,/  |==|-   |  . |==|   `.-.|==|, |   \==\  \  |==| _ .=. |       \==\,  \ / ,|    | `|==|         /  /==/  
+-- /==/_ ,    /  |==|,  - |  |==|_   `-' Y==/_ ,    /|==|- |    \==\ -\ |==| , '=',|        \==\ - ' - /    | -|==|        / -/==/   
+-- |==|    .-'  /==/   ,   \ |==|   _  , |==|    .-' |==|, |    _\==\ ,\|==|-  '..'          \==\ ,   |     | `|==|       / `/==/    
+-- |==|_  ,`-._/==/, .--, - \\==\.       /==|_  ,`-._|==|- `-._/==/\/ _ |==|,  |             |==| -  ,/   .-','|==| .=.  / -/==/     
+-- /==/ ,     /\==\- \/=/ , / `-.`.___.-'/==/ ,     //==/ - , ,|==\ - , /==/ - |             \==\  _ /   /     \==\:=; :/ `/==/      
+-- `--`-----``  `--`-'  `--`             `--`-----`` `--`-----' `--`---'`--`---'              `--`--'    `-----`---``=` `--`-`       
+
+-- Thanks for using EXCELSP!
+
+-- Gui to Lua
 
 -- Instances:
 local pg = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
@@ -44,14 +56,6 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Workspace = game:GetService("Workspace")
 
 local LocalPlayer = Players.LocalPlayer
-
--- Lobby bounds (squared radii avoid Magnitude's sqrt on every check)
-local LOBBY_CENTER = Vector3.new(13, 501, -31)
-local LOBBY_CENTER2 = Vector3.new(-367.4999694824219, 22.312488555908203, 387.625)
-local LOBBY_RADIUS = 250
-local LOBBY_RADIUS2 = 175
-local LOBBY_RADIUS_SQ = LOBBY_RADIUS * LOBBY_RADIUS
-local LOBBY_RADIUS2_SQ = LOBBY_RADIUS2 * LOBBY_RADIUS2
 
 -- Performance tuning
 local ROLE_FETCH_INTERVAL = 0.85
