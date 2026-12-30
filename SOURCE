@@ -503,13 +503,12 @@ local function resolveRole(player)
 		return ROLE_COLORS.Sheriff, "Sheriff"
 	elseif player.Name == Murder and IsAlive(player) then
 		return ROLE_COLORS.Murder, "Murderer"
-	elseif player.Name == Hero and IsAlive(player) and not sheriffAlive then
+	elseif (player.Name == Hero or (not sheriffAlive and player.Character and player.Character:FindFirstChild("Gun")) or (not sheriffAlive and player:FindFirstChild("Backpack") and player.Backpack:FindFirstChild("Gun"))) and IsAlive(player) and not sheriffAlive then
 		return ROLE_COLORS.Hero, "Hero"
 	else
 		return ROLE_COLORS.Innocent, "Innocent"
 	end
 end
-
 local function setupRoleEsp(player)
 	if player == LocalPlayer then
 		return
